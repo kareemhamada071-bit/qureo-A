@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QUREO AI</title>
 
-<!-- تحميل مكتبة Puter AI -->
-<script
-  src="https://js.puter.com/v2/"
-  onerror="window.puterLoadError = true;">
-</script>
+<!-- Puter AI -->
+<script src="https://js.puter.com/v2/"></script>
 
 <style>
 * {
@@ -22,7 +19,6 @@
     --cyan: #35d9ff;
     --blue: #397cff;
     --purple: #9b5cff;
-    --panel: rgba(9, 20, 48, .82);
 }
 
 body {
@@ -33,7 +29,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* SCI-FI SPACE BACKGROUND */
+/* BACKGROUND */
 
 .space {
     position: fixed;
@@ -99,11 +95,8 @@ body {
     width: 280px;
     height: 280px;
     border-radius: 50%;
-    background:
-        radial-gradient(circle at 30% 30%, #54b7ff, #102c75 55%, #050b24);
-    box-shadow:
-        0 0 50px #1675ff66,
-        0 0 120px #1675ff33;
+    background: radial-gradient(circle at 30% 30%, #54b7ff, #102c75 55%, #050b24);
+    box-shadow: 0 0 50px #1675ff66, 0 0 120px #1675ff33;
     left: -150px;
     top: 28%;
     opacity: .45;
@@ -123,7 +116,7 @@ body {
     background: linear-gradient(180deg, transparent, #050b1d66);
 }
 
-/* MAIN LAYOUT */
+/* LAYOUT */
 
 .container {
     width: min(100% - 32px, 1050px);
@@ -355,7 +348,7 @@ textarea::placeholder {
     direction: ltr;
 }
 
-/* IMAGE UPLOAD */
+/* IMAGE */
 
 .upload {
     display: block;
@@ -388,7 +381,7 @@ textarea::placeholder {
     border-radius: 12px;
 }
 
-/* QUICK BUTTONS */
+/* BUTTONS */
 
 .quick-title {
     color: #bdcde5;
@@ -519,6 +512,7 @@ textarea::placeholder {
     font-size: 14px;
     line-height: 2;
     overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 .answer-content h3 {
@@ -791,7 +785,7 @@ footer {
 
             <div class="question-top">
                 <label for="question">✍️ اكتب سؤالك هنا</label>
-                <span class="counter" id="counter">0 / 2000</span>
+                <span class="counter" id="counter">0 / 5000</span>
             </div>
 
             <textarea
@@ -875,6 +869,8 @@ footer {
 
 <script>
 
+/* ELEMENTS */
+
 const question = document.getElementById("question");
 const counter = document.getElementById("counter");
 const answerText = document.getElementById("answerText");
@@ -884,21 +880,21 @@ const solveButton = document.querySelector(".solve-btn");
 
 let selectedMode = "تلميح أولاً";
 
-// عداد الأحرف
+/* CHARACTER COUNTER */
 
 question.addEventListener("input", function () {
-    counter.textContent = question.value.length + " / 2000";
+    counter.textContent = question.value.length + " / 5000";
 });
 
-// الأمثلة السريعة
+/* QUICK EXAMPLES */
 
 function setExample(text) {
     question.value = text;
-    counter.textContent = question.value.length + " / 2000";
+    counter.textContent = question.value.length + " / 5000";
     question.focus();
 }
 
-// اختيار نمط المساعدة
+/* MODE SELECTOR */
 
 document.querySelectorAll(".mode").forEach(button => {
     button.addEventListener("click", function () {
@@ -912,7 +908,7 @@ document.querySelectorAll(".mode").forEach(button => {
     });
 });
 
-// معاينة الصورة
+/* IMAGE PREVIEW */
 
 imageInput.addEventListener("change", function () {
 
@@ -920,10 +916,15 @@ imageInput.addEventListener("change", function () {
 
     if (!file) {
         imagePreview.style.display = "none";
+        imagePreview.removeAttribute("src");
         return;
     }
 
-    const allowed = ["image/png", "image/jpeg", "image/webp"];
+    const allowed = [
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+    ];
 
     if (!allowed.includes(file.type)) {
         alert("اختر صورة PNG أو JPG أو WEBP");
@@ -946,27 +947,32 @@ imageInput.addEventListener("change", function () {
         imagePreview.style.display = "block";
     };
 
+    reader.onerror = function () {
+        alert("تعذر عرض الصورة. حاول اختيار صورة أخرى.");
+    };
+
     reader.readAsDataURL(file);
 });
 
-// قراءة الصورة
+/* READ IMAGE */
 
 function readImageAsDataURL(file) {
+
     return new Promise((resolve, reject) => {
 
         const reader = new FileReader();
 
         reader.onload = () => resolve(reader.result);
 
-        reader.onerror = () => reject(
-            new Error("تعذر قراءة الصورة")
-        );
+        reader.onerror = () => {
+            reject(new Error("تعذر قراءة الصورة"));
+        };
 
         reader.readAsDataURL(file);
     });
 }
 
-// استخراج نص إجابة الذكاء الاصطناعي
+/* EXTRACT AI RESPONSE */
 
 function getResponseText(response) {
 
@@ -981,41 +987,42 @@ function getResponseText(response) {
     }
 
     if (Array.isArray(content)) {
-        return content.map(item => item.text || "").join("\n");
+        return content.map(item => {
+            if (typeof item === "string") return item;
+            return item?.text || "";
+        }).join("\n");
     }
 
-    if (response?.text) {
+    if (typeof response?.text === "string") {
         return response.text;
     }
 
     return "";
 }
 
-// حماية النص من HTML غير الآمن
+/* ESCAPE HTML */
 
 function escapeHTML(text) {
 
-    return text.replace(/[&<>"']/g, char => ({
+    return String(text).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
     })[char]);
-
 }
 
-// تنسيق النصوص داخل الإجابة
+/* INLINE FORMATTING */
 
 function inlineFormat(text) {
 
     return escapeHTML(text)
         .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
         .replace(/`([^`]+)`/g, "<code>$1</code>");
-
 }
 
-// تنسيق إجابات الذكاء الاصطناعي
+/* FORMAT AI ANSWER */
 
 function formatAIAnswer(text) {
 
@@ -1044,9 +1051,7 @@ function formatAIAnswer(text) {
     function closeList() {
 
         if (listType) {
-
             html += listType === "ul" ? "</ul>" : "</ol>";
-
             listType = null;
         }
     }
@@ -1061,14 +1066,10 @@ function formatAIAnswer(text) {
             closeList();
 
             if (!inCode) {
-
                 inCode = true;
                 codeLines = [];
-
             } else {
-
                 html += `<pre><code>${escapeHTML(codeLines.join("\n"))}</code></pre>`;
-
                 inCode = false;
             }
 
@@ -1093,10 +1094,8 @@ function formatAIAnswer(text) {
         }
 
         if (!trimmed) {
-
             closeParagraph();
             closeList();
-
             continue;
         }
 
@@ -1105,11 +1104,8 @@ function formatAIAnswer(text) {
             closeParagraph();
 
             if (listType !== "ul") {
-
                 closeList();
-
                 html += "<ul>";
-
                 listType = "ul";
             }
 
@@ -1123,11 +1119,8 @@ function formatAIAnswer(text) {
             closeParagraph();
 
             if (listType !== "ol") {
-
                 closeList();
-
                 html += "<ol>";
-
                 listType = "ol";
             }
 
@@ -1137,7 +1130,6 @@ function formatAIAnswer(text) {
         }
 
         closeList();
-
         paragraph.push(trimmed);
     }
 
@@ -1151,11 +1143,11 @@ function formatAIAnswer(text) {
     return html;
 }
 
-// طلب حل السؤال
+/* SOLVE QUESTION */
 
 async function solveQuestion() {
 
-    const text = question.value.trim();
+    const questionText = question.value.trim();
 
     const subject = document.getElementById("subject").value;
 
@@ -1163,61 +1155,50 @@ async function solveQuestion() {
 
     const imageFile = imageInput.files[0];
 
-    if (!text && !imageFile) {
+    if (!questionText && !imageFile) {
         answerText.textContent = "اكتب السؤال أو ارفع صورة أولاً.";
         return;
     }
 
-    // التأكد من تحميل Puter
+    /* CHECK PUTER */
 
-    if (window.puterLoadError || !window.puter || !window.puter.ai) {
+    if (!window.puter || !window.puter.ai) {
 
         answerText.textContent =
-            "تعذر تحميل خدمة Puter AI. تأكد من اتصال الإنترنت، ثم حدّث الصفحة وحاول مرة أخرى.";
+            "خدمة Puter AI لم يتم تحميلها. تأكد من اتصال الإنترنت وحدّث الصفحة.";
 
         return;
     }
 
     solveButton.disabled = true;
     solveButton.textContent = "⏳ جاري التفكير...";
+
     answerText.textContent = "جاري تحليل السؤال...";
 
-    let languageInstruction = "";
+    let languageInstruction;
 
     if (subject === "Python") {
-
         languageInstruction =
             "استخدم Python فقط في الحل، ولا تستخدم JavaScript.";
-
     } else if (subject === "JavaScript") {
-
         languageInstruction =
             "استخدم JavaScript فقط في الحل، ولا تستخدم Python.";
-
     } else {
-
         languageInstruction =
             "حدد لغة البرمجة المناسبة للسؤال.";
-
     }
 
-    let modeInstruction = "";
+    let modeInstruction;
 
     if (selectedMode === "تلميح أولاً") {
-
         modeInstruction =
             "أعطِ تلميحاً فقط يساعد الطالب على التفكير. لا تعرض الحل النهائي ولا الكود الكامل.";
-
     } else if (selectedMode === "شرح الحل") {
-
         modeInstruction =
             "اعرض الحل الصحيح واشرحه خطوة بخطوة باللغة العربية البسيطة.";
-
     } else {
-
         modeInstruction =
             "اعرض الإجابة النهائية الصحيحة مع توضيح مختصر.";
-
     }
 
     const prompt = `
@@ -1230,11 +1211,11 @@ ${languageInstruction}
 
 ${modeInstruction}
 
-تعليمات تنسيق الإجابة:
+تعليمات الإجابة:
 
 1. اكتب عنواناً واضحاً لكل جزء باستخدام Markdown.
 2. استخدم **الخط العريض** للكلمات المهمة.
-3. ضع الأكواد داخل علامات ``` الخاصة بالكود.
+3. ضع الأكواد داخل علامات الكود الثلاثية.
 4. اجعل الشرح باللغة العربية البسيطة.
 5. لا تكرر الإجابة أكثر من مرة.
 6. اجعل الإجابة مرتبة ومختصرة ومفهومة.
@@ -1244,7 +1225,7 @@ ${modeInstruction}
 10. إذا لم تفهم السؤال، اطلب توضيحاً.
 
 السؤال:
-${text || "اقرأ السؤال من الصورة المرفقة."}
+${questionText || "اقرأ السؤال من الصورة المرفقة."}
 `;
 
     try {
@@ -1257,6 +1238,9 @@ ${text || "اقرأ السؤال من الصورة المرفقة."}
 
             const imageData = await readImageAsDataURL(imageFile);
 
+            answerText.textContent = "جاري تحليل الصورة...";
+
+            // إرسال السؤال والصورة إلى Puter AI
             response = await puter.ai.chat(prompt, imageData);
 
         } else {
@@ -1280,8 +1264,8 @@ ${text || "اقرأ السؤال من الصورة المرفقة."}
         answerText.textContent =
             "تعذر الحصول على الإجابة.\n\n" +
             "تفاصيل الخطأ: " +
-            (error.message || "خطأ غير معروف") +
-            "\n\nتأكد من اتصال الإنترنت ومن توفر خدمة Puter AI وحاول مرة أخرى.";
+            (error?.message || "خطأ غير معروف") +
+            "\n\nتأكد من اتصال الإنترنت وتوفر خدمة Puter AI، ثم حاول مرة أخرى.";
 
     } finally {
 
@@ -1291,19 +1275,19 @@ ${text || "اقرأ السؤال من الصورة المرفقة."}
     }
 }
 
-// مسح السؤال والإجابة
+/* CLEAR ALL */
 
 function clearAll() {
 
     question.value = "";
 
-    counter.textContent = "0 / 2000";
+    counter.textContent = "0 / 5000";
 
     answerText.textContent = "اكتب سؤالك هنا لتبدأ!";
 
     imageInput.value = "";
 
-    imagePreview.src = "";
+    imagePreview.removeAttribute("src");
 
     imagePreview.style.display = "none";
 }
