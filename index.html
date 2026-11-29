@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QUREO AI</title>
 
-<script src="https://js.puter.com/v2/"></script>
+<!-- تحميل مكتبة Puter AI -->
+<script
+  src="https://js.puter.com/v2/"
+  onerror="window.puterLoadError = true;">
+</script>
 
 <style>
 * {
@@ -1138,9 +1142,7 @@ function formatAIAnswer(text) {
     }
 
     if (inCode) {
-
         html += `<pre><code>${escapeHTML(codeLines.join("\n"))}</code></pre>`;
-
     }
 
     closeParagraph();
@@ -1162,24 +1164,22 @@ async function solveQuestion() {
     const imageFile = imageInput.files[0];
 
     if (!text && !imageFile) {
-
         answerText.textContent = "اكتب السؤال أو ارفع صورة أولاً.";
-
         return;
     }
 
-    if (!window.puter || !puter.ai) {
+    // التأكد من تحميل Puter
+
+    if (window.puterLoadError || !window.puter || !window.puter.ai) {
 
         answerText.textContent =
-            "خدمة الذكاء الاصطناعي لم يتم تحميلها. حدّث الصفحة وحاول مرة أخرى.";
+            "تعذر تحميل خدمة Puter AI. تأكد من اتصال الإنترنت، ثم حدّث الصفحة وحاول مرة أخرى.";
 
         return;
     }
 
     solveButton.disabled = true;
-
     solveButton.textContent = "⏳ جاري التفكير...";
-
     answerText.textContent = "جاري تحليل السؤال...";
 
     let languageInstruction = "";
@@ -1268,9 +1268,7 @@ ${text || "اقرأ السؤال من الصورة المرفقة."}
         const result = getResponseText(response);
 
         if (!result) {
-
             throw new Error("وصل رد فارغ من خدمة الذكاء الاصطناعي.");
-
         }
 
         answerText.innerHTML = formatAIAnswer(result);
@@ -1283,12 +1281,11 @@ ${text || "اقرأ السؤال من الصورة المرفقة."}
             "تعذر الحصول على الإجابة.\n\n" +
             "تفاصيل الخطأ: " +
             (error.message || "خطأ غير معروف") +
-            "\n\nتأكد من تسجيل الدخول إلى Puter وحاول مرة أخرى.";
+            "\n\nتأكد من اتصال الإنترنت ومن توفر خدمة Puter AI وحاول مرة أخرى.";
 
     } finally {
 
         solveButton.disabled = false;
-
         solveButton.textContent = "✨ حل السؤال";
 
     }
