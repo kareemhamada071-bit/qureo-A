@@ -130,7 +130,6 @@ textarea{font-size:12px;padding:12px}
 <div class="glow"></div>
 
 <div class="container">
-
   <div class="top-bar">
     <div class="developer">
       <div class="avatar">
@@ -150,24 +149,11 @@ textarea{font-size:12px;padding:12px}
 
   <section class="panel">
     <h2 class="panel-title">🤖 مرحباً بك في <span>QUREO AI</span></h2>
-
     <div class="features">
-      <div class="feature">
-        <h3>✨ مساعدة ذكية</h3>
-        <p>افهم السؤال والتدريب بطريقة سهلة.</p>
-      </div>
-      <div class="feature">
-        <h3>📚 شرح مبسط</h3>
-        <p>خطوات سهلة وواضحة تساعدك على التعلم.</p>
-      </div>
-      <div class="feature">
-        <h3>💻 مواد متعددة</h3>
-        <p>Python و JavaScript ولغات برمجة أخرى.</p>
-      </div>
-      <div class="feature">
-        <h3>🎯 تعلم بطريقتك</h3>
-        <p>تلميح أو شرح أو إجابة مع التوضيح.</p>
-      </div>
+      <div class="feature"><h3>✨ مساعدة ذكية</h3><p>افهم السؤال والتدريب بطريقة سهلة.</p></div>
+      <div class="feature"><h3>📚 شرح مبسط</h3><p>خطوات سهلة وواضحة تساعدك على التعلم.</p></div>
+      <div class="feature"><h3>💻 مواد متعددة</h3><p>Python و JavaScript ولغات برمجة أخرى.</p></div>
+      <div class="feature"><h3>🎯 تعلم بطريقتك</h3><p>تلميح أو شرح أو إجابة مع التوضيح.</p></div>
     </div>
   </section>
 
@@ -191,7 +177,6 @@ textarea{font-size:12px;padding:12px}
         <label for="question">✍️ اكتب سؤالك هنا</label>
         <span class="counter" id="counter">0 / 5000</span>
       </div>
-
       <textarea id="question" maxlength="5000" placeholder="اكتب سؤالك هنا..."></textarea>
 
       <label class="upload">
@@ -199,7 +184,6 @@ textarea{font-size:12px;padding:12px}
         <small>PNG / JPG / WEBP — حتى 20MB</small>
         <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
       </label>
-
       <img id="imagePreview" alt="معاينة الصورة">
     </div>
 
@@ -224,13 +208,10 @@ textarea{font-size:12px;padding:12px}
 
     <div class="answer">
       <h3>🤖 إجابة QUREO AI</h3>
-
       <div class="answer-tools">
         <button type="button" class="copy-btn" id="copyButton" onclick="copyAnswer()">📋 نسخ الإجابة</button>
       </div>
-
       <div id="answerText" class="answer-content" aria-live="polite">اكتب سؤالك هنا لتبدأ!</div>
-
       <p class="notice">🧠 مش محتاج تختار لغة البرمجة أو نوع السؤال؛ اكتب السؤال أو ارفع صورته وسيحاول QUREO AI فهمه تلقائياً.</p>
     </div>
   </section>
@@ -241,7 +222,7 @@ textarea{font-size:12px;padding:12px}
 <script>
 "use strict";
 
-// إعداد الاتصال بقاعدة بيانات Supabase
+// بيانات الاتصال بقاعدة بيانات Supabase
 const SUPABASE_URL = "https://cstsqlebsrueenusasyg.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u0kPiTm4PYVNPKPsnl2H2w_MgeEIUbh";
 
@@ -283,7 +264,6 @@ function clearPreview() {
     URL.revokeObjectURL(previewUrl);
     previewUrl = null;
   }
-
   imagePreview.removeAttribute("src");
   imagePreview.style.display = "none";
 }
@@ -316,10 +296,8 @@ imageInput.addEventListener("change", function () {
 function readImageAsDataURL(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-
     reader.onload = () => resolve(reader.result);
     reader.onerror = () => reject(new Error("تعذرت قراءة الصورة."));
-
     reader.readAsDataURL(file);
   });
 }
@@ -359,7 +337,6 @@ function inlineFormat(value) {
 
 function formatAIAnswer(text) {
   const lines = String(text).replace(/\r\n/g, "\n").split("\n");
-
   let html = "";
   let paragraph = [];
   let listType = null;
@@ -368,14 +345,12 @@ function formatAIAnswer(text) {
 
   function closeParagraph() {
     if (!paragraph.length) return;
-
     html += `<p>${paragraph.map(inlineFormat).join("<br>")}</p>`;
     paragraph = [];
   }
 
   function closeList() {
     if (!listType) return;
-
     html += listType === "ul" ? "</ul>" : "</ol>";
     listType = null;
   }
@@ -394,7 +369,6 @@ function formatAIAnswer(text) {
         html += `<pre><code>${escapeHTML(codeLines.join("\n"))}</code></pre>`;
         inCode = false;
       }
-
       continue;
     }
 
@@ -406,7 +380,6 @@ function formatAIAnswer(text) {
     if (/^#{1,3}\s/.test(trimmed)) {
       closeParagraph();
       closeList();
-
       const heading = trimmed.replace(/^#{1,3}\s+/, "");
       html += `<h3>${inlineFormat(heading)}</h3>`;
       continue;
@@ -473,15 +446,14 @@ function buildPrompt(questionText) {
 أنت QUREO AI، مساعد تعليمي ذكي يفهم الأسئلة تلقائياً.
 
 مهمتك الأولى قبل الإجابة هي تحليل السؤال وتحديد طبيعته بنفسك:
-
 1. قرر هل السؤال برمجي أم سؤال عام أو دراسي آخر.
 2. إذا كان السؤال برمجياً، استنتج لغة البرمجة من صياغة السؤال والكود والرموز والأوامر.
-3. مثال: print() غالباً Python، وconsole.log() غالباً JavaScript. لا تعتمد على هذه الأمثلة وحدها.
+3. مثال: print() غالباً Python، وconsole.log() غالباً JavaScript.
 4. استنتج نوع السؤال بنفسك: اختيار من متعدد، كتابة كود، شرح كود، اكتشاف خطأ، أو غير ذلك.
-5. ممنوع أن تطلب من المستخدم اختيار لغة البرمجة أو نوع السؤال.
-6. لا تخلط بين لغات البرمجة. إذا كان السؤال Python فاستخدم Python فقط، وإذا كان JavaScript فاستخدم JavaScript فقط.
-7. إذا لم تكن اللغة واضحة من السؤال، اسأل المستخدم سؤالاً واحداً لتحديدها بدلاً من التخمين.
-8. إذا كان السؤال عاماً وليس برمجياً، أجب عنه مباشرة ولا تحوّله إلى سؤال برمجة.
+5. لا تطلب من المستخدم اختيار لغة البرمجة أو نوع السؤال.
+6. لا تخلط بين لغات البرمجة.
+7. إذا لم تكن اللغة واضحة، اسأل المستخدم سؤالاً واحداً لتحديدها.
+8. إذا كان السؤال عاماً وليس برمجياً، أجب عنه مباشرة.
 
 ${modeInstruction}
 
@@ -490,31 +462,46 @@ ${modeInstruction}
 - اقرأ السؤال كاملاً.
 - إذا كان اختياراً من متعدد، حدد الاختيار الصحيح واشرح السبب.
 - عند شرح الكود، وضّح وظيفة الأجزاء المهمة.
-- ضع الأكواد داخل كتل Markdown باستخدام ثلاثة backticks، واكتب اسم اللغة الصحيح بعدها.
+- ضع الأكواد داخل كتل Markdown باستخدام ثلاثة backticks.
 - لا تخترع معلومات أو نتائج غير مؤكدة.
 - إذا كانت الصورة غير واضحة أو السؤال ناقصاً، اطلب توضيحاً.
-- لا تطلب من المستخدم تحديد لغة البرمجة أو نوع السؤال.
 
 السؤال:
 ${questionText || "اقرأ السؤال من الصورة المرفقة وافهمه تلقائياً ثم أجب."}
 `.trim();
 }
 
-// البحث عن السؤال في قاعدة البيانات
+// توحيد السؤال لتجاهل اختلاف المسافات والتشكيل وعلامات الترقيم
+function normalizeQuestion(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFKC")
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/[؟?!.,،؛:()\[\]{}"'`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// البحث في قاعدة البيانات ومقارنة الأسئلة بعد توحيد شكلها
 async function findSavedAnswer(questionText) {
   const { data, error } = await supabaseClient
     .from("knowledge_base")
     .select("question, answer")
-    .eq("question", questionText)
-    .limit(1)
-    .maybeSingle();
+    .limit(1000);
 
   if (error) {
-    console.error("Supabase search error:", error);
-    throw new Error("تعذر البحث في قاعدة البيانات: " + error.message);
+    console.warn("Supabase search error:", error);
+    return { record: null, error };
   }
 
-  return data;
+  const wanted = normalizeQuestion(questionText);
+  const record = (data || []).find(row =>
+    normalizeQuestion(row.question) === wanted
+  );
+
+  return { record: record || null, error: null };
 }
 
 async function solveQuestion() {
@@ -529,36 +516,39 @@ async function solveQuestion() {
 
   solveButton.disabled = true;
   solveButton.textContent = "⏳ جاري التفكير...";
-  answerText.textContent = "جاري تحليل السؤال والتعرف على نوعه ولغة البرمجة...";
+  answerText.textContent = "جاري البحث عن السؤال في قاعدة البيانات...";
 
   try {
-    // البحث في قاعدة البيانات أولاً
+    // أولاً: البحث عن السؤال في Supabase
     if (questionText) {
-      answerText.textContent = "جاري البحث عن السؤال في قاعدة البيانات...";
+      const search = await findSavedAnswer(questionText);
 
-      const savedRecord = await findSavedAnswer(questionText);
-
-      if (savedRecord && savedRecord.answer) {
-        answerText.innerHTML = formatAIAnswer(savedRecord.answer);
+      if (search.record && search.record.answer) {
+        answerText.innerHTML = formatAIAnswer(search.record.answer);
         return;
+      }
+
+      if (search.error) {
+        console.warn("سيتم الانتقال إلى Puter AI بسبب مشكلة في قاعدة البيانات.");
       }
     }
 
-    // إذا لم نجد السؤال، نستخدم Puter AI
-    if (!window.puter || !window.puter.ai || typeof window.puter.ai.chat !== "function") {
-      throw new Error("لم يتم تحميل خدمة Puter AI. تأكد من الإنترنت ثم حدّث الصفحة.");
+    // ثانياً: إذا لم نجد السؤال، نستخدم Puter AI
+    if (!window.puter || !window.puter.ai ||
+        typeof window.puter.ai.chat !== "function") {
+      throw new Error("خدمة Puter AI لم يتم تحميلها. حدّث الصفحة وتأكد من الإنترنت.");
     }
 
     const prompt = buildPrompt(questionText);
+    const modelOptions = { model: "gpt-4o-mini" };
     let response;
 
     if (imageFile) {
       answerText.textContent = "جاري تجهيز الصورة وتحليل السؤال...";
       const imageData = await readImageAsDataURL(imageFile);
-
-      response = await puter.ai.chat(prompt, imageData);
+      response = await puter.ai.chat(prompt, imageData, modelOptions);
     } else {
-      response = await puter.ai.chat(prompt);
+      response = await puter.ai.chat(prompt, modelOptions);
     }
 
     const result = getResponseText(response);
@@ -575,7 +565,7 @@ async function solveQuestion() {
     answerText.textContent =
       "تعذر الحصول على الإجابة.\n\n" +
       "تفاصيل الخطأ: " + (error?.message || "خطأ غير معروف") +
-      "\n\nتأكد من اتصال الإنترنت ومن أن خدمة Puter AI متاحة، ثم حاول مرة أخرى.";
+      "\n\nلو استمرت المشكلة، ابعتلي نص الخطأ كما ظهر لك.";
 
   } finally {
     solveButton.disabled = false;
@@ -596,7 +586,6 @@ async function copyAnswer() {
 
     const button = document.getElementById("copyButton");
     const oldText = button.textContent;
-
     button.textContent = "✅ تم النسخ";
 
     setTimeout(() => {
@@ -620,7 +609,6 @@ function clearAll() {
   counter.textContent = "0 / 5000";
   answerText.textContent = "اكتب سؤالك هنا لتبدأ!";
   imageInput.value = "";
-
   clearPreview();
   question.focus();
 }
