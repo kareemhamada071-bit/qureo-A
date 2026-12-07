@@ -13,7 +13,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--cyan:#35d9ff;--blue:#397cff;--purple:#9b5cff}
 body{background:#030817;min-height:100vh;overflow-x:hidden;color:white;font-family:Arial,sans-serif}
-.space{position:fixed;inset:0;z-index:-3;overflow:hidden;background:linear-gradient(rgba(3,8,25,.35),rgba(3,8,25,.65)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90") center center/cover no-repeat;background-color:#030817}
+.space{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(rgba(3,8,25,.35),rgba(3,8,25,.65)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90") center center/cover no-repeat;background-color:#030817}
 .nebula{position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(110px);opacity:.19;animation:nebulaMove 20s ease-in-out infinite alternate}
 .nebula.one{background:#087dff;top:-300px;left:-200px}
 .nebula.two{background:#8c20ff;bottom:-350px;right:-180px;animation-delay:-7s}
@@ -22,8 +22,8 @@ body{background:#030817;min-height:100vh;overflow-x:hidden;color:white;font-fami
 @keyframes starsMove{from{transform:translateY(0)}to{transform:translateY(250px)}}
 .planet{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#54b7ff,#102c75 55%,#050b24);box-shadow:0 0 50px #1675ff66,0 0 120px #1675ff33;left:-150px;top:28%;opacity:.45;animation:planetFloat 15s ease-in-out infinite alternate}
 @keyframes planetFloat{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(35px) rotate(15deg)}}
-.glow{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,transparent,#050b1d66)}
-.container{width:min(100% - 32px,1050px);margin:auto;padding:24px 0 35px}
+.glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,#050b1d66)}
+.container{position:relative;z-index:2;width:min(100% - 32px,1050px);margin:auto;padding:24px 0 35px}
 .top-bar{display:flex;justify-content:flex-start;margin-bottom:28px}
 .developer{display:flex;align-items:center;gap:14px;padding:12px 18px;border:1px solid #42cfff77;border-radius:20px;background:#10213cdd;box-shadow:0 0 25px #168dff33}
 .avatar{width:72px;height:72px;flex-shrink:0;overflow:hidden;border-radius:50%;border:3px solid var(--cyan);box-shadow:0 0 18px #35d9ff99;background:linear-gradient(135deg,#13d8ff,#8c50ff)}
@@ -130,6 +130,7 @@ textarea{font-size:12px;padding:12px}
 <div class="glow"></div>
 
 <div class="container">
+
   <div class="top-bar">
     <div class="developer">
       <div class="avatar">
@@ -149,11 +150,24 @@ textarea{font-size:12px;padding:12px}
 
   <section class="panel">
     <h2 class="panel-title">🤖 مرحباً بك في <span>QUREO AI</span></h2>
+
     <div class="features">
-      <div class="feature"><h3>✨ مساعدة ذكية</h3><p>افهم السؤال والتدريب بطريقة سهلة.</p></div>
-      <div class="feature"><h3>📚 شرح مبسط</h3><p>خطوات سهلة وواضحة تساعدك على التعلم.</p></div>
-      <div class="feature"><h3>💻 مواد متعددة</h3><p>Python و JavaScript ولغات برمجة أخرى.</p></div>
-      <div class="feature"><h3>🎯 تعلم بطريقتك</h3><p>تلميح أو شرح أو إجابة مع التوضيح.</p></div>
+      <div class="feature">
+        <h3>✨ مساعدة ذكية</h3>
+        <p>افهم السؤال والتدريب بطريقة سهلة.</p>
+      </div>
+      <div class="feature">
+        <h3>📚 شرح مبسط</h3>
+        <p>خطوات سهلة وواضحة تساعدك على التعلم.</p>
+      </div>
+      <div class="feature">
+        <h3>💻 مواد متعددة</h3>
+        <p>Python و JavaScript ولغات برمجة أخرى.</p>
+      </div>
+      <div class="feature">
+        <h3>🎯 تعلم بطريقتك</h3>
+        <p>تلميح أو شرح أو إجابة مع التوضيح.</p>
+      </div>
     </div>
   </section>
 
@@ -177,6 +191,7 @@ textarea{font-size:12px;padding:12px}
         <label for="question">✍️ اكتب سؤالك هنا</label>
         <span class="counter" id="counter">0 / 5000</span>
       </div>
+
       <textarea id="question" maxlength="5000" placeholder="اكتب سؤالك هنا..."></textarea>
 
       <label class="upload">
@@ -184,6 +199,7 @@ textarea{font-size:12px;padding:12px}
         <small>PNG / JPG / WEBP — حتى 20MB</small>
         <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
       </label>
+
       <img id="imagePreview" alt="معاينة الصورة">
     </div>
 
@@ -208,10 +224,13 @@ textarea{font-size:12px;padding:12px}
 
     <div class="answer">
       <h3>🤖 إجابة QUREO AI</h3>
+
       <div class="answer-tools">
         <button type="button" class="copy-btn" id="copyButton" onclick="copyAnswer()">📋 نسخ الإجابة</button>
       </div>
+
       <div id="answerText" class="answer-content" aria-live="polite">اكتب سؤالك هنا لتبدأ!</div>
+
       <p class="notice">🧠 مش محتاج تختار لغة البرمجة أو نوع السؤال؛ اكتب السؤال أو ارفع صورته وسيحاول QUREO AI فهمه تلقائياً.</p>
     </div>
   </section>
@@ -222,14 +241,23 @@ textarea{font-size:12px;padding:12px}
 <script>
 "use strict";
 
-// بيانات الاتصال بقاعدة بيانات Supabase
+/* ==================================
+   إعداد الاتصال بقاعدة بيانات Supabase
+================================== */
+
 const SUPABASE_URL = "https://cstsqlebsrueenusasyg.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u0kPiTm4PYVNPKPsnl2H2w_MgeEIUbh";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_u0kPiTm4PYVNPKPsnl2H2w_MgeEIUbh";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
+/* ==================================
+   عناصر الصفحة
+================================== */
 
 const question = document.getElementById("question");
 const counter = document.getElementById("counter");
@@ -241,9 +269,17 @@ const solveButton = document.getElementById("solveButton");
 let selectedMode = "تلميح أولاً";
 let previewUrl = null;
 
+/* ==================================
+   عداد السؤال
+================================== */
+
 question.addEventListener("input", () => {
   counter.textContent = `${question.value.length} / 5000`;
 });
+
+/* ==================================
+   أمثلة الأسئلة
+================================== */
 
 function setExample(exampleText) {
   question.value = exampleText;
@@ -251,30 +287,47 @@ function setExample(exampleText) {
   question.focus();
 }
 
+/* ==================================
+   اختيار وضع الإجابة
+================================== */
+
 document.querySelectorAll(".mode").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".mode").forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".mode").forEach(item => {
+      item.classList.remove("active");
+    });
+
     button.classList.add("active");
     selectedMode = button.dataset.mode;
   });
 });
+
+/* ==================================
+   معاينة الصور
+================================== */
 
 function clearPreview() {
   if (previewUrl) {
     URL.revokeObjectURL(previewUrl);
     previewUrl = null;
   }
+
   imagePreview.removeAttribute("src");
   imagePreview.style.display = "none";
 }
 
 imageInput.addEventListener("change", function () {
   const file = this.files && this.files[0];
+
   clearPreview();
 
   if (!file) return;
 
-  const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/webp"
+  ];
 
   if (!allowedTypes.includes(file.type)) {
     alert("اختر صورة PNG أو JPG أو WEBP.");
@@ -293,21 +346,40 @@ imageInput.addEventListener("change", function () {
   imagePreview.style.display = "block";
 });
 
+/* ==================================
+   قراءة الصورة
+================================== */
+
 function readImageAsDataURL(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
+
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("تعذرت قراءة الصورة."));
+    reader.onerror = () => reject(
+      new Error("تعذرت قراءة الصورة.")
+    );
+
     reader.readAsDataURL(file);
   });
 }
 
+/* ==================================
+   استخراج رد الذكاء الاصطناعي
+================================== */
+
 function getResponseText(response) {
-  if (typeof response === "string") return response;
+  if (typeof response === "string") {
+    return response;
+  }
 
-  const content = response?.message?.content ?? response?.content ?? response?.text;
+  const content =
+    response?.message?.content ??
+    response?.content ??
+    response?.text;
 
-  if (typeof content === "string") return content;
+  if (typeof content === "string") {
+    return content;
+  }
 
   if (Array.isArray(content)) {
     return content.map(item => {
@@ -318,6 +390,10 @@ function getResponseText(response) {
 
   return "";
 }
+
+/* ==================================
+   حماية تنسيق الإجابات
+================================== */
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -335,8 +411,15 @@ function inlineFormat(value) {
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
+/* ==================================
+   تنسيق إجابة الذكاء الاصطناعي
+================================== */
+
 function formatAIAnswer(text) {
-  const lines = String(text).replace(/\r\n/g, "\n").split("\n");
+  const lines = String(text)
+    .replace(/\r\n/g, "\n")
+    .split("\n");
+
   let html = "";
   let paragraph = [];
   let listType = null;
@@ -345,12 +428,14 @@ function formatAIAnswer(text) {
 
   function closeParagraph() {
     if (!paragraph.length) return;
+
     html += `<p>${paragraph.map(inlineFormat).join("<br>")}</p>`;
     paragraph = [];
   }
 
   function closeList() {
     if (!listType) return;
+
     html += listType === "ul" ? "</ul>" : "</ol>";
     listType = null;
   }
@@ -369,6 +454,7 @@ function formatAIAnswer(text) {
         html += `<pre><code>${escapeHTML(codeLines.join("\n"))}</code></pre>`;
         inCode = false;
       }
+
       continue;
     }
 
@@ -380,6 +466,7 @@ function formatAIAnswer(text) {
     if (/^#{1,3}\s/.test(trimmed)) {
       closeParagraph();
       closeList();
+
       const heading = trimmed.replace(/^#{1,3}\s+/, "");
       html += `<h3>${inlineFormat(heading)}</h3>`;
       continue;
@@ -431,28 +518,124 @@ function formatAIAnswer(text) {
   return html || "<p>لم أتمكن من تنسيق الإجابة.</p>";
 }
 
+/* ==================================
+   توحيد شكل السؤال للمقارنة
+================================== */
+
+function normalizeQuestion(text) {
+  return String(text)
+    .trim()
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ـ/g, "")
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[؟?!.,،؛:]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+/* ==================================
+   البحث في قاعدة البيانات
+================================== */
+
+async function findSavedAnswer(questionText) {
+
+  // البحث المباشر أولاً
+  const { data, error } = await supabaseClient
+    .from("knowledge_base")
+    .select("question, answer")
+    .eq("question", questionText)
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Supabase exact search error:", error);
+
+    throw new Error(
+      "تعذر البحث في قاعدة البيانات: " + error.message
+    );
+  }
+
+  if (data && data.answer) {
+    return data;
+  }
+
+  // لو لم نجد تطابقاً مباشراً، نجرب المقارنة بعد توحيد النصوص.
+  // يتم جلب السجلات على دفعات لتجنب حد 1000 سجل.
+  const normalizedInput = normalizeQuestion(questionText);
+
+  const pageSize = 500;
+  let start = 0;
+
+  while (true) {
+    const { data: records, error: pageError } =
+      await supabaseClient
+        .from("knowledge_base")
+        .select("question, answer")
+        .order("id", { ascending: true })
+        .range(start, start + pageSize - 1);
+
+    if (pageError) {
+      console.error("Supabase page search error:", pageError);
+
+      throw new Error(
+        "تعذر إكمال البحث في قاعدة البيانات: " +
+        pageError.message
+      );
+    }
+
+    if (!records || records.length === 0) {
+      break;
+    }
+
+    const matchedRecord = records.find(record => {
+      return normalizeQuestion(record.question) === normalizedInput;
+    });
+
+    if (matchedRecord && matchedRecord.answer) {
+      return matchedRecord;
+    }
+
+    if (records.length < pageSize) {
+      break;
+    }
+
+    start += pageSize;
+  }
+
+  return null;
+}
+
+/* ==================================
+   إعداد تعليمات الذكاء الاصطناعي
+================================== */
+
 function buildPrompt(questionText) {
   let modeInstruction;
 
   if (selectedMode === "تلميح أولاً") {
-    modeInstruction = "قدّم تلميحاً يساعد الطالب على التفكير فقط، ولا تعرض الحل النهائي أو الكود الكامل.";
+    modeInstruction =
+      "قدّم تلميحاً يساعد الطالب على التفكير فقط، ولا تعرض الحل النهائي أو الكود الكامل.";
   } else if (selectedMode === "شرح الحل") {
-    modeInstruction = "قدّم الحل الصحيح واشرحه خطوة بخطوة باللغة العربية البسيطة.";
+    modeInstruction =
+      "قدّم الحل الصحيح واشرحه خطوة بخطوة باللغة العربية البسيطة.";
   } else {
-    modeInstruction = "قدّم الإجابة النهائية الصحيحة مع توضيح مختصر ومباشر.";
+    modeInstruction =
+      "قدّم الإجابة النهائية الصحيحة مع توضيح مختصر ومباشر.";
   }
 
   return `
 أنت QUREO AI، مساعد تعليمي ذكي يفهم الأسئلة تلقائياً.
 
 مهمتك الأولى قبل الإجابة هي تحليل السؤال وتحديد طبيعته بنفسك:
+
 1. قرر هل السؤال برمجي أم سؤال عام أو دراسي آخر.
 2. إذا كان السؤال برمجياً، استنتج لغة البرمجة من صياغة السؤال والكود والرموز والأوامر.
 3. مثال: print() غالباً Python، وconsole.log() غالباً JavaScript.
-4. استنتج نوع السؤال بنفسك: اختيار من متعدد، كتابة كود، شرح كود، اكتشاف خطأ، أو غير ذلك.
-5. لا تطلب من المستخدم اختيار لغة البرمجة أو نوع السؤال.
+4. استنتج نوع السؤال بنفسك.
+5. ممنوع أن تطلب من المستخدم اختيار لغة البرمجة أو نوع السؤال.
 6. لا تخلط بين لغات البرمجة.
-7. إذا لم تكن اللغة واضحة، اسأل المستخدم سؤالاً واحداً لتحديدها.
+7. إذا لم تكن اللغة واضحة من السؤال، اسأل المستخدم سؤالاً واحداً لتحديدها بدلاً من التخمين.
 8. إذا كان السؤال عاماً وليس برمجياً، أجب عنه مباشرة.
 
 ${modeInstruction}
@@ -462,49 +645,22 @@ ${modeInstruction}
 - اقرأ السؤال كاملاً.
 - إذا كان اختياراً من متعدد، حدد الاختيار الصحيح واشرح السبب.
 - عند شرح الكود، وضّح وظيفة الأجزاء المهمة.
-- ضع الأكواد داخل كتل Markdown باستخدام ثلاثة backticks.
+- ضع الأكواد داخل كتل Markdown باستخدام ثلاثة backticks، واكتب اسم اللغة الصحيح بعدها.
 - لا تخترع معلومات أو نتائج غير مؤكدة.
 - إذا كانت الصورة غير واضحة أو السؤال ناقصاً، اطلب توضيحاً.
+- لا تطلب من المستخدم تحديد لغة البرمجة أو نوع السؤال.
 
 السؤال:
 ${questionText || "اقرأ السؤال من الصورة المرفقة وافهمه تلقائياً ثم أجب."}
 `.trim();
 }
 
-// توحيد السؤال لتجاهل اختلاف المسافات والتشكيل وعلامات الترقيم
-function normalizeQuestion(value) {
-  return String(value || "")
-    .toLowerCase()
-    .normalize("NFKC")
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/[؟?!.,،؛:()\[\]{}"'`]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-// البحث في قاعدة البيانات ومقارنة الأسئلة بعد توحيد شكلها
-async function findSavedAnswer(questionText) {
-  const { data, error } = await supabaseClient
-    .from("knowledge_base")
-    .select("question, answer")
-    .limit(1000);
-
-  if (error) {
-    console.warn("Supabase search error:", error);
-    return { record: null, error };
-  }
-
-  const wanted = normalizeQuestion(questionText);
-  const record = (data || []).find(row =>
-    normalizeQuestion(row.question) === wanted
-  );
-
-  return { record: record || null, error: null };
-}
+/* ==================================
+   حل السؤال
+================================== */
 
 async function solveQuestion() {
+
   const questionText = question.value.trim();
   const imageFile = imageInput.files && imageInput.files[0];
 
@@ -516,64 +672,113 @@ async function solveQuestion() {
 
   solveButton.disabled = true;
   solveButton.textContent = "⏳ جاري التفكير...";
-  answerText.textContent = "جاري البحث عن السؤال في قاعدة البيانات...";
+
+  answerText.textContent = "جاري تحليل السؤال...";
 
   try {
-    // أولاً: البحث عن السؤال في Supabase
+
+    /*
+      المرحلة الأولى:
+      البحث عن السؤال في قاعدة البيانات.
+    */
+
     if (questionText) {
-      const search = await findSavedAnswer(questionText);
 
-      if (search.record && search.record.answer) {
-        answerText.innerHTML = formatAIAnswer(search.record.answer);
+      answerText.textContent =
+        "🔎 جاري البحث عن السؤال في قاعدة البيانات...";
+
+      const savedRecord = await findSavedAnswer(questionText);
+
+      if (savedRecord && savedRecord.answer) {
+
+        answerText.innerHTML = formatAIAnswer(
+          savedRecord.answer
+        );
+
         return;
-      }
-
-      if (search.error) {
-        console.warn("سيتم الانتقال إلى Puter AI بسبب مشكلة في قاعدة البيانات.");
       }
     }
 
-    // ثانياً: إذا لم نجد السؤال، نستخدم Puter AI
-    if (!window.puter || !window.puter.ai ||
-        typeof window.puter.ai.chat !== "function") {
-      throw new Error("خدمة Puter AI لم يتم تحميلها. حدّث الصفحة وتأكد من الإنترنت.");
+    /*
+      المرحلة الثانية:
+      لو السؤال مش موجود نستخدم Puter AI.
+    */
+
+    if (
+      !window.puter ||
+      !window.puter.ai ||
+      typeof window.puter.ai.chat !== "function"
+    ) {
+      throw new Error(
+        "لم يتم تحميل خدمة Puter AI. تأكد من الإنترنت ثم حدّث الصفحة."
+      );
     }
 
     const prompt = buildPrompt(questionText);
-    const modelOptions = { model: "gpt-4o-mini" };
+
+    // تحديد الموديل صراحةً
+    const modelOptions = {
+      model: "gpt-4o-mini"
+    };
+
     let response;
 
     if (imageFile) {
-      answerText.textContent = "جاري تجهيز الصورة وتحليل السؤال...";
+
+      answerText.textContent =
+        "🖼️ جاري تجهيز الصورة وتحليل السؤال...";
+
       const imageData = await readImageAsDataURL(imageFile);
-      response = await puter.ai.chat(prompt, imageData, modelOptions);
+
+      response = await puter.ai.chat(
+        prompt,
+        imageData,
+        modelOptions
+      );
+
     } else {
-      response = await puter.ai.chat(prompt, modelOptions);
+
+      response = await puter.ai.chat(
+        prompt,
+        modelOptions
+      );
+
     }
 
     const result = getResponseText(response);
 
     if (!result) {
-      throw new Error("وصل رد فارغ من خدمة الذكاء الاصطناعي.");
+      throw new Error(
+        "وصل رد فارغ من خدمة الذكاء الاصطناعي."
+      );
     }
 
     answerText.innerHTML = formatAIAnswer(result);
 
   } catch (error) {
+
     console.error("QUREO AI Error:", error);
 
     answerText.textContent =
       "تعذر الحصول على الإجابة.\n\n" +
-      "تفاصيل الخطأ: " + (error?.message || "خطأ غير معروف") +
-      "\n\nلو استمرت المشكلة، ابعتلي نص الخطأ كما ظهر لك.";
+      "تفاصيل الخطأ: " +
+      (error?.message || "خطأ غير معروف") +
+      "\n\nتأكد من اتصال الإنترنت وإعدادات قاعدة البيانات وخدمة Puter AI، ثم حاول مرة أخرى.";
 
   } finally {
+
     solveButton.disabled = false;
     solveButton.textContent = "✨ حل السؤال";
+
   }
 }
 
+/* ==================================
+   نسخ الإجابة
+================================== */
+
 async function copyAnswer() {
+
   const text = answerText.innerText.trim();
 
   if (!text || text === "اكتب سؤالك هنا لتبدأ!") {
@@ -582,10 +787,12 @@ async function copyAnswer() {
   }
 
   try {
+
     await navigator.clipboard.writeText(text);
 
     const button = document.getElementById("copyButton");
     const oldText = button.textContent;
+
     button.textContent = "✅ تم النسخ";
 
     setTimeout(() => {
@@ -593,25 +800,49 @@ async function copyAnswer() {
     }, 1600);
 
   } catch (error) {
-    alert("تعذر النسخ تلقائياً. اضغط مطولاً على الإجابة ثم اختر نسخ.");
+
+    alert(
+      "تعذر النسخ تلقائياً. اضغط مطولاً على الإجابة ثم اختر نسخ."
+    );
+
   }
 }
+
+/* ==================================
+   اختصار Ctrl + Enter
+================================== */
 
 question.addEventListener("keydown", event => {
+
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+
     event.preventDefault();
     solveQuestion();
+
   }
+
 });
 
+/* ==================================
+   مسح الصفحة
+================================== */
+
 function clearAll() {
+
   question.value = "";
   counter.textContent = "0 / 5000";
-  answerText.textContent = "اكتب سؤالك هنا لتبدأ!";
+
+  answerText.textContent =
+    "اكتب سؤالك هنا لتبدأ!";
+
   imageInput.value = "";
+
   clearPreview();
+
   question.focus();
+
 }
+
 </script>
 
 </body>
