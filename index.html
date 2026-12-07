@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#030817">
 <title>QUREO AI</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://js.puter.com/v2/"></script>
 
 <style>
@@ -239,6 +240,15 @@ textarea{font-size:12px;padding:12px}
 
 <script>
 "use strict";
+
+// إعداد الاتصال بقاعدة بيانات Supabase
+const SUPABASE_URL = "https://cstsqlebsrueenusasyg.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u0kPiTm4PYVNPKPsnl2H2w_MgeEIUbh";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 const question = document.getElementById("question");
 const counter = document.getElementById("counter");
@@ -490,6 +500,23 @@ ${questionText || "اقرأ السؤال من الصورة المرفقة واف
 `.trim();
 }
 
+// البحث عن السؤال في قاعدة البيانات
+async function findSavedAnswer(questionText) {
+  const { data, error } = await supabaseClient
+    .from("knowledge_base")
+    .select("question, answer")
+    .eq("question", questionText)
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Supabase search error:", error);
+    throw new Error("تعذر البحث في قاعدة البيانات: " + error.message);
+  }
+
+  return data;
+}
+
 async function solveQuestion() {
   const questionText = question.value.trim();
   const imageFile = imageInput.files && imageInput.files[0];
@@ -500,16 +527,28 @@ async function solveQuestion() {
     return;
   }
 
-  if (!window.puter || !window.puter.ai || typeof window.puter.ai.chat !== "function") {
-    answerText.textContent = "لم يتم تحميل خدمة Puter AI. تأكد من الإنترنت ثم حدّث الصفحة.";
-    return;
-  }
-
   solveButton.disabled = true;
   solveButton.textContent = "⏳ جاري التفكير...";
   answerText.textContent = "جاري تحليل السؤال والتعرف على نوعه ولغة البرمجة...";
 
   try {
+    // البحث في قاعدة البيانات أولاً
+    if (questionText) {
+      answerText.textContent = "جاري البحث عن السؤال في قاعدة البيانات...";
+
+      const savedRecord = await findSavedAnswer(questionText);
+
+      if (savedRecord && savedRecord.answer) {
+        answerText.innerHTML = formatAIAnswer(savedRecord.answer);
+        return;
+      }
+    }
+
+    // إذا لم نجد السؤال، نستخدم Puter AI
+    if (!window.puter || !window.puter.ai || typeof window.puter.ai.chat !== "function") {
+      throw new Error("لم يتم تحميل خدمة Puter AI. تأكد من الإنترنت ثم حدّث الصفحة.");
+    }
+
     const prompt = buildPrompt(questionText);
     let response;
 
